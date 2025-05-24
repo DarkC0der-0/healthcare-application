@@ -1,0 +1,18 @@
+# Allow all crawlers
+User-agent: *
+Allow: /
+
+# Disallow sensitive routes
+Disallow: /api/
+Disallow: /login
+Disallow: /register
+Disallow: /profile
+Disallow: /appointments
+Disallow: /patient-records
+Disallow: /online-consult
+Disallow: /telemedicine
+Disallow: /prescriptions
+Disallow: /settings
+
+# Sitemap
+Sitemap: https://healthcare-app.vercel.app/sitemap.xml

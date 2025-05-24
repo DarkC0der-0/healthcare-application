@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="500" height="400" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Title -->
+  <text x="250" y="30" font-family="Arial" font-size="24" text-anchor="middle" fill="#333">Return to Heart</text>
+  
+  <!-- Veins returning to heart -->
+  <g transform="translate(250, 200)">
+    <!-- Heart outline -->
+    <path d="M0,28 C-30,0 -60,-25 -60,-60 C-60,-85 -40,-100 -15,-100 C5,-100 15,-90 25,-70 C35,-90 45,-100 65,-100 C90,-100 110,-85 110,-60 C110,-25 80,0 50,28 L0,70 Z" 
+          fill="#e74c3c" stroke="#c0392b" stroke-width="3" opacity="0.3"/>
+    
+    <!-- Vena cava (superior) -->
+    <path d="M0,-90 C0,-110 20,-120 40,-110 C60,-100 60,-80 60,-60" fill="none" stroke="#2980b9" stroke-width="8" stroke-linecap="round"/>
+    
+    <!-- Vena cava (inferior) -->
+    <path d="M0,90 C0,110 20,120 40,110 C60,100 60,80 60,60" fill="none" stroke="#2980b9" stroke-width="8" stroke-linecap="round"/>
+    
+    <!-- Peripheral veins -->
+    <path d="M60,-60 C80,-60 100,-60 120,-60 C140,-60 160,-60 180,-60" fill="none" stroke="#2980b9" stroke-width="6" stroke-linecap="round"/>
+    <path d="M60,60 C80,60 100,60 120,60 C140,60 160,60 180,60" fill="none" stroke="#2980b9" stroke-width="6" stroke-linecap="round"/>
+    
+    <!-- Branching veins -->
+    <path d="M120,-60 C130,-40 140,-20 150,0" fill="none" stroke="#2980b9" stroke-width="4" stroke-linecap="round"/>
+    <path d="M120,60 C130,40 140,20 150,0" fill="none" stroke="#2980b9" stroke-width="4" stroke-linecap="round"/>
+    
+    <!-- More peripheral veins -->
+    <path d="M180,-60 C190,-40 200,-20 210,0" fill="none" stroke="#2980b9" stroke-width="3" stroke-linecap="round"/>
+    <path d="M180,60 C190,40 200,20 210,0" fill="none" stroke="#2980b9" stroke-width="3" stroke-linecap="round"/>
+    
+    <!-- Venous valves -->
+    <path d="M90,-60 L85,-55 L95,-55 Z" fill="#2980b9" stroke="#2980b9" stroke-width="1"/>
+    <path d="M90,60 L85,65 L95,65 Z" fill="#2980b9" stroke="#2980b9" stroke-width="1"/>
+    
+    <path d="M150,-30 L145,-25 L155,-25 Z" fill="#2980b9" stroke="#2980b9" stroke-width="1"/>
+    <path d="M150,30 L145,35 L155,35 Z" fill="#2980b9" stroke="#2980b9" stroke-width="1"/>
+    
+    <!-- Blood cells flowing through veins -->
+    <circle r="4" fill="#2980b9">
+      <animateMotion path="M210,0 C200,20 190,40 180,60 C160,60 140,60 120,60 C100,60 80,60 60,60 C60,80 60,100 40,110 C20,120 0,110 0,90" 
+                     dur="8s" 
+                     repeatCount="indefinite"/>
+    </circle>
+    
+    <circle r="4" fill="#2980b9" opacity="0.8">
+      <animateMotion path="M210,0 C200,20 190,40 180,60 C160,60 140,60 120,60 C100,60 80,60 60,60 C60,80 60,100 40,110 C20,120 0,110 0,90" 
+                     dur="8s"
+                     begin="1s" 
+                     repeatCount="indefinite"/>
+    </circle>
+    
+    <circle r="4" fill="#2980b9" opacity="0.6">
+      <animateMotion path="M210,0 C200,20 190,40 180,60 C160,60 140,60 120,60 C100,60 80,60 60,60 C60,80 60,100 40,110 C20,120 0,110 0,90" 
+                     dur="8s"
+                     begin="2s" 
+                     repeatCount="indefinite"/>
+    </circle>
+    
+    <circle r="4" fill="#2980b9">
+      <animateMotion path="M210,0 C200,-20 190,-40 180,-60 C160,-60 140,-60 120,-60 C100,-60 80,-60 60,-60 C60,-80 60,-100 40,-110 C20,-120 0,-110 0,-90" 
+                     dur="8s" 
+                     repeatCount="indefinite"/>
+    </circle>
+    
+    <circle r="4" fill="#2980b9" opacity="0.8">
+      <animateMotion path="M210,0 C200,-20 190,-40 180,-60 C160,-60 140,-60 120,-60 C100,-60 80,-60 60,-60 C60,-80 60,-100 40,-110 C20,-120 0,-110 0,-90" 
+                     dur="8s"
+                     begin="1s" 
+                     repeatCount="indefinite"/>
+    </circle>
+    
+    <circle r="4" fill="#2980b9" opacity="0.6">
+      <animateMotion path="M210,0 C200,-20 190,-40 180,-60 C160,-60 140,-60 120,-60 C100,-60 80,-60 60,-60 C60,-80 60,-100 40,-110 C20,-120 0,-110 0,-90" 
+                     dur="8s"
+                     begin="2s" 
+                     repeatCount="indefinite"/>
+    </circle>
+    
+    <!-- Muscle contraction animation -->
+    <g transform="translate(150, 0)">
+      <path d="M-20,-15 C-15,-20 -10,-25 0,-25 C10,-25 15,-20 20,-15 C25,-10 25,10 20,15 C15,20 10,25 0,25 C-10,25 -15,20 -20,15 C-25,10 -25,-10 -20,-15 Z" 
+            fill="#e67e22" stroke="#d35400" stroke-width="1">
+        <animate attributeName="d" 
+                 dur="2s" 
+                 repeatCount="indefinite"
+                 values="M-20,-15 C-15,-20 -10,-25 0,-25 C10,-25 15,-20 20,-15 C25,-10 25,10 20,15 C15,20 10,25 0,25 C-10,25 -15,20 -20,15 C-25,10 -25,-10 -20,-15 Z;
+                        M-18,-13 C-13,-18 -8,-23 0,-23 C8,-23 13,-18 18,-13 C23,-8 23,8 18,13 C13,18 8,23 0,23 C-8,23 -13,18 -18,13 C-23,8 -23,-8 -18,-13 Z;
+                        M-20,-15 C-15,-20 -10,-25 0,-25 C10,-25 15,-20 20,-15 C25,-10 25,10 20,15 C15,20 10,25 0,25 C-10,25 -15,20 -20,15 C-25,10 -25,-10 -20,-15 Z"/>
+      </path>
+    </g>
+  </g>
+  
+  <!-- Systemic circulation diagram -->
+  <g transform="translate(80, 80)">
+    <!-- Simplified body outline -->
+    <path d="M0,0 C-10,10 -20,30 -20,50 C-20,70 -10,90 0,100 C10,90 20,70 20,50 C20,30 10,10 0,0 Z" 
+          fill="none" stroke="#95a5a6" stroke-width="2" opacity="0.5"/>
+    
+    <!-- Arteries -->
+    <path d="M0,20 C-5,30 -10,40 -10,50 C-10,60 -5,70 0,80" 
+          fill="none" stroke="#e74c3c" stroke-width="3" opacity="0.5"/>
+    
+    <!-- Veins -->
+    <path d="M0,80 C5,70 10,60 10,50 C10,40 5,30 0,20" 
+          fill="none" stroke="#2980b9" stroke-width="3"/>
+    
+    <!-- Blood flow in veins -->
+    <circle r="2" fill="#2980b9">
+      <animateMotion path="M0,80 C5,70 10,60 10,50 C10,40 5,30 0,20" 
+                     dur="4s" 
+                     repeatCount="indefinite"/>
+    </circle>
+    
+    <circle r="2" fill="#2980b9" opacity="0.7">
+      <animateMotion path="M0,80 C5,70 10,60 10,50 C10,40 5,30 0,20" 
+                     dur="4s"
+                     begin="1s" 
+                     repeatCount="indefinite"/>
+    </circle>
+    
+    <circle r="2" fill="#2980b9" opacity="0.5">
+      <animateMotion path="M0,80 C5,70 10,60 10,50 C10,40 5,30 0,20" 
+                     dur="4s"
+                     begin="2s" 
+                     repeatCount="indefinite"/>
+    </circle>
+  </g>
+  
+  <!-- Pulmonary circulation diagram -->
+  <g transform="translate(420, 80)">
+    <!-- Simplified lung outline -->
+    <path d="M0,0 C-20,10 -30,30 -30,50 C-30,70 -20,90 0,100 C20,90 30,70 30,50 C30,30 20,10 0,0 Z" 
+          fill="none" stroke="#95a5a6" stroke-width="2" opacity="0.5"/>
+    
+    <!-- Arteries -->
+    <path d="M0,20 C-15,30 -20,40 -20,50 C-20,60 -15,70 0,80" 
+          fill="none" stroke="#2980b9" stroke-width="3" opacity="0.5"/>
+    
+    <!-- Veins -->
+    <path d="M0,80 C15,70 20,60 20,50 C20,40 15,30 0,20" 
+          fill="none" stroke="#e74c3c" stroke-width="3" opacity="0.5"/>
+  </g>
+  
+  <!-- Legend -->
+  <rect x="20" y="350" width="15" height="15" fill="#e74c3c"/>
+  <text x="45" y="363" font-family="Arial" font-size="14" fill="#333">Oxygen-rich blood</text>
+  
+  <rect x="200" y="350" width="15" height="15" fill="#2980b9"/>
+  <text x="225" y="363" font-family="Arial" font-size="14" fill="#333">Oxygen-poor blood</text>
+  
+  <rect x="380" y="350" width="15" height="15" fill="#e67e22"/>
+  <text x="405" y="363" font-family="Arial" font-size="14" fill="#333">Muscle contraction</text>
+</svg>

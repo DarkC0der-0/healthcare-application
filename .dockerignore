@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+.git
+.github
+.vscode
+coverage
+.env*
+!.env.example

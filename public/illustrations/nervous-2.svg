@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="500" height="400" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Title -->
+  <text x="250" y="30" font-family="Arial" font-size="24" text-anchor="middle" fill="#333">Neural Transmission</text>
+  
+  <!-- Neuron -->
+  <g transform="translate(250, 200)">
+    <!-- Cell body (soma) -->
+    <circle cx="0" cy="0" r="25" fill="#9b59b6" stroke="#8e44ad" stroke-width="2"/>
+    
+    <!-- Nucleus -->
+    <circle cx="0" cy="0" r="10" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="1"/>
+    
+    <!-- Dendrites -->
+    <path d="M-20,-15 C-40,-25 -60,-20 -80,-10" fill="none" stroke="#9b59b6" stroke-width="3"/>
+    <path d="M-15,-20 C-25,-40 -20,-60 -10,-80" fill="none" stroke="#9b59b6" stroke-width="3"/>
+    <path d="M0,-25 C0,-45 0,-65 0,-85" fill="none" stroke="#9b59b6" stroke-width="3"/>
+    <path d="M15,-20 C25,-40 20,-60 10,-80" fill="none" stroke="#9b59b6" stroke-width="3"/>
+    <path d="M20,-15 C40,-25 60,-20 80,-10" fill="none" stroke="#9b59b6" stroke-width="3"/>
+    
+    <!-- Axon -->
+    <path d="M0,25 C0,45 0,65 0,85" fill="none" stroke="#9b59b6" stroke-width="4"/>
+    
+    <!-- Myelin sheath -->
+    <rect x="-7" y="35" width="14" height="10" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="1" rx="5" ry="5"/>
+    <rect x="-7" y="55" width="14" height="10" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="1" rx="5" ry="5"/>
+    <rect x="-7" y="75" width="14" height="10" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="1" rx="5" ry="5"/>
+    
+    <!-- Nodes of Ranvier -->
+    <circle cx="0" cy="30" r="2" fill="#e74c3c"/>
+    <circle cx="0" cy="50" r="2" fill="#e74c3c"/>
+    <circle cx="0" cy="70" r="2" fill="#e74c3c"/>
+    <circle cx="0" cy="90" r="2" fill="#e74c3c"/>
+    
+    <!-- Action potential propagation -->
+    <circle cx="0" cy="30" r="6" fill="none" stroke="#e74c3c" stroke-width="2" opacity="0">
+      <animate attributeName="opacity" 
+               dur="3s" 
+               repeatCount="indefinite"
+               values="0;1;0"/>
+    </circle>
+    
+    <circle cx="0" cy="50" r="6" fill="none" stroke="#e74c3c" stroke-width="2" opacity="0">
+      <animate attributeName="opacity" 
+               dur="3s" 
+               begin="0.5s"
+               repeatCount="indefinite"
+               values="0;1;0"/>
+    </circle>
+    
+    <circle cx="0" cy="70" r="6" fill="none" stroke="#e74c3c" stroke-width="2" opacity="0">
+      <animate attributeName="opacity" 
+               dur="3s" 
+               begin="1s"
+               repeatCount="indefinite"
+               values="0;1;0"/>
+    </circle>
+    
+    <circle cx="0" cy="90" r="6" fill="none" stroke="#e74c3c" stroke-width="2" opacity="0">
+      <animate attributeName="opacity" 
+               dur="3s" 
+               begin="1.5s"
+               repeatCount="indefinite"
+               values="0;1;0"/>
+    </circle>
+    
+    <!-- Ion channels -->
+    <g transform="translate(0, 30)">
+      <rect x="7" y="-3" width="10" height="6" fill="#3498db" stroke="#2980b9" stroke-width="1"/>
+      <circle cx="20" cy="0" r="2" fill="#3498db">
+        <animate attributeName="cx" 
+                 dur="3s" 
+                 repeatCount="indefinite"
+                 values="20;25;30;35;40"/>
+      </circle>
+      <circle cx="15" cy="0" r="2" fill="#3498db">
+        <animate attributeName="cx" 
+                 dur="3s" 
+                 begin="0.5s"
+                 repeatCount="indefinite"
+                 values="15;20;25;30;35"/>
+      </circle>
+      
+      <rect x="-17" y="-3" width="10" height="6" fill="#e74c3c" stroke="#c0392b" stroke-width="1"/>
+      <circle cx="-30" cy="0" r="2" fill="#e74c3c">
+        <animate attributeName="cx" 
+                 dur="3s" 
+                 repeatCount="indefinite"
+                 values="-30;-35;-40;-45;-50"/>
+      </circle>
+      <circle cx="-25" cy="0" r="2" fill="#e74c3c">
+        <animate attributeName="cx" 
+                 dur="3s" 
+                 begin="0.5s"
+                 repeatCount="indefinite"
+                 values="-25;-30;-35;-40;-45"/>
+      </circle>
+    </g>
+    
+    <!-- Labels -->
+    <text x="-100" y="-50" font-family="Arial" font-size="12" fill="#333">Dendrites</text>
+    <line x1="-80" y1="-50" x2="-60" y2="-30" stroke="#333" stroke-width="1"/>
+    
+    <text x="0" y="-40" font-family="Arial" font-size="12" text-anchor="middle" fill="#333">Cell Body</text>
+    <line x1="0" y1="-35" x2="0" y2="-25" stroke="#333" stroke-width="1"/>
+    
+    <text x="60" y="40" font-family="Arial" font-size="12" fill="#333">Axon</text>
+    <line x1="50" y1="40" x2="10" y2="40" stroke="#333" stroke-width="1"/>
+    
+    <text x="80" y="60" font-family="Arial" font-size="12" fill="#333">Myelin Sheath</text>
+    <line x1="70" y1="60" x2="10" y2="60" stroke="#333" stroke-width="1"/>
+    
+    <text x="-80" y="70" font-family="Arial" font-size="12" fill="#333">Node of Ranvier</text>
+    <line x1="-60" y1="70" x2="-10" y2="70" stroke="#333" stroke-width="1"/>
+    
+    <text x="70" y="20" font-family="Arial" font-size="12" fill="#333">Na+ Channel</text>
+    <line x1="60" y1="20" x2="20" y2="30" stroke="#333" stroke-width="1"/>
+    
+    <text x="-70" y="20" font-family="Arial" font-size="12" fill="#333">K+ Channel</text>
+    <line x1="-60" y1="20" x2="-20" y2="30" stroke="#333" stroke-width="1"/>
+  </g>
+  
+  <!-- Legend -->
+  <rect x="20" y="350" width="15" height="15" fill="#9b59b6"/>
+  <text x="45" y="363" font-family="Arial" font-size="14" fill="#333">Neuron</text>
+  
+  <rect x="150" y="350" width="15" height="15" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="1"/>
+  <text x="175" y="363" font-family="Arial" font-size="14" fill="#333">Myelin Sheath</text>
+  
+  <rect x="300" y="350" width="15" height="15" fill="#3498db"/>
+  <text x="325" y="363" font-family="Arial" font-size="14" fill="#333">Sodium Ions (Na+)</text>
+  
+  <rect x="450" y="350" width="15" height="15" fill="#e74c3c"/>
+  <text x="475" y="363" font-family="Arial" font-size="14" fill="#333">Potassium Ions (K+)</text>
+</svg>

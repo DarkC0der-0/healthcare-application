@@ -1,0 +1,180 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String         @id @default(cuid())
+  email             String         @unique
+  name              String?
+  password          String
+  role              Role           @default(PATIENT)
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+  profile           Profile?
+  appointments      Appointment[]  @relation("PatientAppointments")
+  doctorAppointments Appointment[] @relation("DoctorAppointments")
+  prescriptions     Prescription[] @relation("PatientPrescriptions")
+  doctorPrescriptions Prescription[] @relation("DoctorPrescriptions")
+  patientRecords    PatientRecord[] @relation("PatientRecords")
+  doctorRecords     PatientRecord[] @relation("DoctorRecords")
+  notifications     Notification[]
+  payments          Payment[]
+}
+
+model Profile {
+  id              String    @id @default(cuid())
+  userId          String    @unique
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  dateOfBirth     DateTime?
+  gender          String?
+  phoneNumber     String?
+  address         String?
+  city            String?
+  state           String?
+  zipCode         String?
+  country         String?
+  specialization  String?   // For doctors
+  licenseNumber   String?   // For doctors
+  bio             String?   // For doctors
+  profileImage    String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model Appointment {
+  id              String    @id @default(cuid())
+  patientId       String
+  patient         User      @relation("PatientAppointments", fields: [patientId], references: [id])
+  doctorId        String
+  doctor          User      @relation("DoctorAppointments", fields: [doctorId], references: [id])
+  date            DateTime
+  startTime       DateTime
+  endTime         DateTime
+  status          AppointmentStatus @default(SCHEDULED)
+  type            AppointmentType @default(IN_PERSON)
+  reason          String
+  notes           String?
+  videoLink       String?   // For telemedicine appointments
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  payment         Payment?
+}
+
+model PatientRecord {
+  id              String    @id @default(cuid())
+  patientId       String
+  patient         User      @relation("PatientRecords", fields: [patientId], references: [id])
+  doctorId        String
+  doctor          User      @relation("DoctorRecords", fields: [doctorId], references: [id])
+  date            DateTime
+  diagnosis       String
+  treatment       String
+  notes           String?
+  attachments     String[]
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model Prescription {
+  id              String    @id @default(cuid())
+  patientId       String
+  patient         User      @relation("PatientPrescriptions", fields: [patientId], references: [id])
+  doctorId        String
+  doctor          User      @relation("DoctorPrescriptions", fields: [doctorId], references: [id])
+  medication      String
+  dosage          String
+  frequency       String
+  startDate       DateTime
+  endDate         DateTime?
+  instructions    String?
+  status          PrescriptionStatus @default(ACTIVE)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model Notification {
+  id              String    @id @default(cuid())
+  userId          String
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title           String
+  message         String
+  type            NotificationType
+  read            Boolean   @default(false)
+  link            String?
+  createdAt       DateTime  @default(now())
+}
+
+model Payment {
+  id              String    @id @default(cuid())
+  appointmentId   String    @unique
+  appointment     Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+  userId          String
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amount          Float
+  currency        String    @default("USD")
+  status          PaymentStatus @default(PENDING)
+  paymentMethod   String?
+  transactionId   String?
+  receiptUrl      String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model AuditLog {
+  id              String    @id @default(cuid())
+  userId          String?
+  action          String
+  resource        String
+  resourceId      String?
+  details         String?
+  ipAddress       String?
+  userAgent       String?
+  createdAt       DateTime  @default(now())
+}
+
+enum Role {
+  ADMIN
+  DOCTOR
+  PATIENT
+}
+
+enum AppointmentStatus {
+  SCHEDULED
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+enum AppointmentType {
+  IN_PERSON
+  TELEMEDICINE
+}
+
+enum PrescriptionStatus {
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum NotificationType {
+  APPOINTMENT
+  PRESCRIPTION
+  PAYMENT
+  SYSTEM
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}

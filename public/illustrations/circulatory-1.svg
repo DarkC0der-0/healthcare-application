@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="500" height="400" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Heart -->
+  <g transform="translate(250, 200) scale(1.2)">
+    <!-- Heart base -->
+    <path d="M0,28 C-30,0 -60,-25 -60,-60 C-60,-85 -40,-100 -15,-100 C5,-100 15,-90 25,-70 C35,-90 45,-100 65,-100 C90,-100 110,-85 110,-60 C110,-25 80,0 50,28 L0,70 Z" 
+          fill="#e74c3c" stroke="#c0392b" stroke-width="3">
+      <animate attributeName="d" 
+               dur="1s" 
+               repeatCount="indefinite"
+               values="M0,28 C-30,0 -60,-25 -60,-60 C-60,-85 -40,-100 -15,-100 C5,-100 15,-90 25,-70 C35,-90 45,-100 65,-100 C90,-100 110,-85 110,-60 C110,-25 80,0 50,28 L0,70 Z;
+                      M0,28 C-25,5 -55,-20 -55,-55 C-55,-80 -35,-95 -10,-95 C10,-95 20,-85 30,-65 C40,-85 50,-95 70,-95 C95,-95 115,-80 115,-55 C115,-20 85,5 55,28 L0,75 Z;
+                      M0,28 C-30,0 -60,-25 -60,-60 C-60,-85 -40,-100 -15,-100 C5,-100 15,-90 25,-70 C35,-90 45,-100 65,-100 C90,-100 110,-85 110,-60 C110,-25 80,0 50,28 L0,70 Z"/>
+    </path>
+    
+    <!-- Left atrium -->
+    <ellipse cx="-30" cy="-70" rx="25" ry="20" fill="#e74c3c" stroke="#c0392b" stroke-width="2">
+      <animate attributeName="ry" 
+               dur="1s" 
+               repeatCount="indefinite"
+               values="20;22;20"/>
+    </ellipse>
+    
+    <!-- Right atrium -->
+    <ellipse cx="30" cy="-70" rx="25" ry="20" fill="#e74c3c" stroke="#c0392b" stroke-width="2">
+      <animate attributeName="ry" 
+               dur="1s" 
+               repeatCount="indefinite"
+               values="20;22;20"/>
+    </ellipse>
+    
+    <!-- Aorta -->
+    <path d="M0,-90 C0,-110 20,-120 40,-110 C60,-100 60,-80 60,-60" fill="none" stroke="#c0392b" stroke-width="8" stroke-linecap="round"/>
+    
+    <!-- Pulmonary artery -->
+    <path d="M0,-90 C0,-110 -20,-120 -40,-110 C-60,-100 -60,-80 -60,-60" fill="none" stroke="#2980b9" stroke-width="8" stroke-linecap="round"/>
+    
+    <!-- Blood flow animation -->
+    <circle r="3" fill="#fff">
+      <animate attributeName="cx" 
+               dur="2s" 
+               repeatCount="indefinite"
+               values="0;30;60;30;0;-30;-60;-30;0"/>
+      <animate attributeName="cy" 
+               dur="2s" 
+               repeatCount="indefinite"
+               values="-70;-90;-60;-30;0;-30;-60;-90;-70"/>
+    </circle>
+    
+    <circle r="3" fill="#fff" opacity="0.7">
+      <animate attributeName="cx" 
+               dur="2s" 
+               repeatCount="indefinite"
+               begin="0.5s"
+               values="0;30;60;30;0;-30;-60;-30;0"/>
+      <animate attributeName="cy" 
+               dur="2s" 
+               repeatCount="indefinite"
+               begin="0.5s"
+               values="-70;-90;-60;-30;0;-30;-60;-90;-70"/>
+    </circle>
+    
+    <circle r="3" fill="#fff" opacity="0.5">
+      <animate attributeName="cx" 
+               dur="2s" 
+               repeatCount="indefinite"
+               begin="1s"
+               values="0;30;60;30;0;-30;-60;-30;0"/>
+      <animate attributeName="cy" 
+               dur="2s" 
+               repeatCount="indefinite"
+               begin="1s"
+               values="-70;-90;-60;-30;0;-30;-60;-90;-70"/>
+    </circle>
+  </g>
+  
+  <!-- Title -->
+  <text x="250" y="30" font-family="Arial" font-size="24" text-anchor="middle" fill="#333">Heart Pumping</text>
+  
+  <!-- Arteries -->
+  <path d="M350,200 C380,180 400,150 420,100" fill="none" stroke="#e74c3c" stroke-width="5" stroke-linecap="round">
+    <animate attributeName="stroke-width" 
+             dur="1s" 
+             repeatCount="indefinite"
+             values="5;6;5"/>
+  </path>
+  
+  <path d="M150,200 C120,180 100,150 80,100" fill="none" stroke="#2980b9" stroke-width="5" stroke-linecap="round">
+    <animate attributeName="stroke-width" 
+             dur="1s" 
+             repeatCount="indefinite"
+             values="5;6;5"/>
+  </path>
+  
+  <!-- Blood cells flowing through arteries -->
+  <circle r="4" fill="#e74c3c">
+    <animateMotion path="M350,200 C380,180 400,150 420,100" 
+                   dur="3s" 
+                   repeatCount="indefinite"/>
+  </circle>
+  
+  <circle r="4" fill="#e74c3c" opacity="0.8">
+    <animateMotion path="M350,200 C380,180 400,150 420,100" 
+                   dur="3s"
+                   begin="0.5s" 
+                   repeatCount="indefinite"/>
+  </circle>
+  
+  <circle r="4" fill="#2980b9">
+    <animateMotion path="M150,200 C120,180 100,150 80,100" 
+                   dur="3s" 
+                   repeatCount="indefinite"/>
+  </circle>
+  
+  <circle r="4" fill="#2980b9" opacity="0.8">
+    <animateMotion path="M150,200 C120,180 100,150 80,100" 
+                   dur="3s"
+                   begin="0.5s" 
+                   repeatCount="indefinite"/>
+  </circle>
+  
+  <!-- Legend -->
+  <rect x="20" y="350" width="15" height="15" fill="#e74c3c"/>
+  <text x="45" y="363" font-family="Arial" font-size="14" fill="#333">Oxygen-rich blood</text>
+  
+  <rect x="200" y="350" width="15" height="15" fill="#2980b9"/>
+  <text x="225" y="363" font-family="Arial" font-size="14" fill="#333">Oxygen-poor blood</text>
+</svg>
